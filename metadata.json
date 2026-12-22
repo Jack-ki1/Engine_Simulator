@@ -1,0 +1,6 @@
+{
+  "name": "Apex Powertrain Studio",
+  "description": "Interactive 3D vehicle and engine teardown simulator with physically modeled multi-engine sound synthesis for nine iconic performance cars.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

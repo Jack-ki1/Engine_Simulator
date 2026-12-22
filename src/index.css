@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --studio-1: #eef0f4;
+  --studio-2: #d8dce6;
+  --studio-3: #e8e9f0;
+  --shell: #f6f7fa;
+  --surface: #eceef4;
+  --surface-2: #e3e6ee;
+  --surface-elev: rgba(255, 255, 255, 0.92);
+  --surface-glass: rgba(246, 247, 250, 0.92);
+  --line: rgba(15, 19, 32, 0.085);
+  --line-2: rgba(15, 19, 32, 0.145);
+  --ink: #11131a;
+  --ink-2: #4b5263;
+  --ink-3: #687082;
+  --accent: #e0301e;
+  --accent-text: #b8231a;
+  --accent-soft: rgba(224, 48, 30, 0.10);
+  --on-accent: #ffffff;
+  --stage-a: #f9fafc;
+  --stage-b: #e6e9f2;
+  --stage-c: #dde1ec;
+  --good: #1f8a5b;
+  --warn: #c46a10;
+  --cool: #2468b8;
+  --hybrid: #0e7490;
+  --shadow-shell: 0 28px 80px -28px rgba(15, 19, 32, 0.28), 0 2px 6px rgba(15, 19, 32, 0.05);
+  --shadow-card: 0 10px 30px -12px rgba(15, 19, 32, 0.18), 0 1px 2px rgba(15, 19, 32, 0.05);
+  --shadow-sm: 0 2px 6px rgba(15, 19, 32, 0.08);
+  --pedal-bg: linear-gradient(180deg, #dde1ea, #c2c8d6);
+  --pedal-rib: rgba(15, 19, 32, 0.16);
+}
+
+.dark {
+  --studio-1: #0b0d12;
+  --studio-2: #121620;
+  --studio-3: #0e1119;
+  --shell: #141720;
+  --surface: #1b202c;
+  --surface-2: #242a38;
+  --surface-elev: rgba(25, 29, 40, 0.94);
+  --surface-glass: rgba(20, 23, 32, 0.93);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.15);
+  --ink: #eef0f5;
+  --ink-2: #aeb6c7;
+  --ink-3: #7f889c;
+  --accent: #ef4432;
+  --accent-text: #ff7361;
+  --accent-soft: rgba(239, 68, 50, 0.18);
+  --on-accent: #ffffff;
+  --stage-a: #1a1e2a;
+  --stage-b: #10131b;
+  --stage-c: #0b0d14;
+  --good: #34d399;
+  --warn: #f59e0b;
+  --cool: #60a5fa;
+  --hybrid: #22d3ee;
+  --shadow-shell: 0 36px 90px -24px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-card: 0 14px 36px -10px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --pedal-bg: linear-gradient(180deg, #353b4a, #212530);
+  --pedal-rib: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: var(--ink);
+    background: radial-gradient(ellipse 90% 80% at 50% 10%, var(--studio-1), var(--studio-2) 68%, var(--studio-3));
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  select,
+  input[type="range"] {
+    outline: none;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input[type="range"]:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+}
+
+/* Studio custom range slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-2);
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--shell);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--shell);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+/* Clean custom scrollbars for sidebar & modal */
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-3);
+}
+
+/* Metallic ribbed gas pedal surface */
+.pedal-face {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 7px,
+      var(--pedal-rib) 7px,
+      var(--pedal-rib) 9px
+    ),
+    var(--pedal-bg);
+}
